@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"/><title>Admin - Quizzes</title></head>
+<body>
+    <h1>Admin - Quizzes</h1>
+    <p><a href="/admin/quiz/new">Create New Quiz</a></p>
+    <ul>
+        <li th:each="q : ${quizzes}">
+            <span th:text="${q.title}">Quiz</span>
+            &nbsp;(<a th:href="@{'/admin/quiz/' + ${q.id} + '/questions/new'}">Add Question</a>)
+            &nbsp;(<a th:href="@{'/admin/quiz/' + ${q.id} + '/delete'}" onclick="return confirm('Delete this quiz?')">Delete</a>)
+        </li>
+    </ul>
+    <p><a href="/">Back to Home</a></p>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"/><title>Create Quiz</title></head>
+<body>
+    <h1>Create Quiz</h1>
+    <form action="/admin/quiz" method="post" th:object="${quiz}">
+        <label>Title: <input type="text" th:field="*{title}" /></label><br/>
+        <button type="submit">Create</button>
+    </form>
+    <p><a href="/admin">Back</a></p>
+</body>
+</html>

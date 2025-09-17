@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>Quiz Management - Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            width: 60%;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            background: #f4f4f4;
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        li:hover {
+            background: #e0e0e0;
+            transform: scale(1.02);
+        }
+        a {
+            text-decoration: none;
+            color: #2575fc;
+            font-weight: bold;
+        }
+        a:hover {
+            color: #6a11cb;
+        }
+        .admin-link {
+            display: inline-block;
+            margin-top: 20px;
+            background: #2575fc;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .admin-link:hover {
+            background: #6a11cb;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Available Quizzes</h1>
+    <ul>
+        <li th:each="quiz : ${quizzes}">
+            <a th:href="@{'/quiz/' + ${quiz.id}}" th:text="${quiz.title}">Quiz Title</a>
+            &nbsp;(<a th:href="@{'/admin/quiz/' + ${quiz.id} + '/questions/new'}">Add Question</a>)
+        </li>
+    </ul>
+    <a href="/admin" class="admin-link">Go to Admin Panel</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"/><title>Add Question</title></head>
+<body>
+    <h1 th:text="'Add question to: ' + ${quiz.title}">Add Question</h1>
+    <form th:action="@{'/admin/quiz/' + ${quiz.id} + '/questions'}" method="post" th:object="${question}">
+        <div>
+            <label>Question text:<br/>
+                <textarea th:field="*{questionText}" rows="4" cols="60"></textarea>
+            </label>
+        </div>
+        <div>
+            <label>Option A: <input type="text" th:field="*{optionA}"/></label><br/>
+            <label>Option B: <input type="text" th:field="*{optionB}"/></label><br/>
+            <label>Option C: <input type="text" th:field="*{optionC}"/></label><br/>
+            <label>Option D: <input type="text" th:field="*{optionD}"/></label><br/>
+            <label>Correct Answer: 
+                <select th:field="*{correctAnswer}">
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                </select>
+            </label>
+        </div>
+        <button type="submit">Save Question</button>
+    </form>
+    <p><a href="/admin">Back to Admin</a></p>
+</body>
+</html>
